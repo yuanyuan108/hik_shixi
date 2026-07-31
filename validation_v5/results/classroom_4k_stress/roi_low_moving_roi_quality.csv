@@ -1,0 +1,2 @@
+candidate,bytes,duration_seconds,average_bitrate_bps,width,height,frames,roi_frames,roi_pixels,full_psnr_y_db,full_global_ssim_y_proxy,roi_psnr_y_db,roi_global_ssim_y_proxy,roi_psnr_frame_p05_db,roi_psnr_frame_p50_db,roi_psnr_frame_p95_db,background_psnr_y_db,background_global_ssim_y_proxy
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_4k_stress\roi_low.mp4",5041125,4.000000,10082250,3840,2160,120,120,16406528,47.995332,0.999875,43.669157,0.999446,41.863254,44.140846,44.854709,48.121452,0.999879

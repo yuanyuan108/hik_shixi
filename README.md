@@ -13,7 +13,32 @@ Windows/MSVC C++17 项目，基于 FFmpeg、OpenCV DNN 和开源检测模型实�
 - 检测模型三分辨率对比、码率 A/B、PSNR/SSIM/ROI 和时间戳诊断；
 - MSVC 构建、自动测试、依赖下载和离线打包。
 
-## 最新下载（Hybrid ROI-QP v4）
+## 最新下载（增强验证 v5）
+
+| 文件 | 用途 | 大小 | SHA256 |
+|---|---|---:|---|
+| `smart_transcoder_validation_v5_windows_x64.7z` | 免编译运行包：3 个 EXE、动态库、4 个模型、FFmpeg、完整文档与 CSV 结果 | 88,011,780 bytes | `94574AFA17A9AF913CA0895CBE5B90F45F18F35299E1062E3F767A90B9F0DED0` |
+| `smart_video_transcoder_validation_v5_source_sdk.7z` | 完整源码 + FFmpeg/OpenCV 离线开发 SDK，可在内网重新编译 | 112,846,972 bytes | `46EDA4E607E903AD54685484F18E953D13EDAAFC8C25F9232E14865B29534ACD` |
+| `smart_video_transcoder_validation_results_v5.7z` | 4.27 MB 轻量结果包：报告、CSV、同帧 ROI 图和人脸/车牌并排视频 | 4,267,166 bytes | `1BCBB3FB543F40DB82DE5788EBE084D494B1278D0BFBF14F4BA87086717FD520` |
+
+v5 将验证扩展到 720p 人脸、720p 车牌、原生 1080p 多人脸、1080p 合成低照
+和 4K 管线压力，共 25 组正式编码 A/B，并增加 6 组码率滞回消融。主结果：
+
+- 同一低码率下，ROI-QP 的逐帧移动目标区 Y-PSNR 跨场景提升 2.26~3.03 dB；
+- 人脸进出片段中，Hybrid 比固定高码率小 21.37%，移动 ROI 高 2.48 dB；
+- 五个严格模式输出的“检出状态 ↔ 高码率状态”错配均为 0；
+- 车牌 `2/3/15` 滞回把 10 秒内的 23 次切换降为 1 次；
+- 五个输出时间戳均通过；当前 CPU 版 1080p/4K 仍不能宣称 30fps 实时。
+
+在线入口：
+
+- [v5 完整增强验证报告](source_v5/docs/enhanced_validation_report_2026-07-31.md)
+- [25 组统一汇总 CSV](validation_v5/results/enhanced_validation_summary.csv)
+- [码率状态滞回消融 CSV](validation_v5/results/state_hysteresis/hysteresis_summary.csv)
+- [人脸/车牌可视化对比和分场景原始结果](validation_v5/results)
+- [可在线浏览的 v5 C++ 源码](source_v5)
+
+## 上一版下载（Hybrid ROI-QP v4）
 
 | 文件 | 用途 | 大小 | SHA256 |
 |---|---|---:|---|

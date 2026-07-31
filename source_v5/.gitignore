@@ -1,0 +1,14 @@
+/build/
+/build-*/
+/dist/
+/out/
+/samples/
+/datasets/public_mini/
+/third_party/_downloads/
+/third_party/ffmpeg/
+/third_party/opencv/
+/third_party/package_sha256.csv
+/*.mp4
+/*.mkv
+/*.csv
+/*.log

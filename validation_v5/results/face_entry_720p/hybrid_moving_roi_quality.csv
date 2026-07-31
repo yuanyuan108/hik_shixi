@@ -1,0 +1,2 @@
+candidate,bytes,duration_seconds,average_bitrate_bps,width,height,frames,roi_frames,roi_pixels,full_psnr_y_db,full_global_ssim_y_proxy,roi_psnr_y_db,roi_global_ssim_y_proxy,roi_psnr_frame_p05_db,roi_psnr_frame_p50_db,roi_psnr_frame_p95_db,background_psnr_y_db,background_global_ssim_y_proxy
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\hybrid.mp4",3793768,12.000000,2529179,1280,720,144,85,1902848,50.266752,0.999809,47.760069,0.999645,44.834290,46.102771,50.825225,50.316377,0.999811

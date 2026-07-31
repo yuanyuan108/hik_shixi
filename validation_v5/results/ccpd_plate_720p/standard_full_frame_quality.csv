@@ -1,0 +1,6 @@
+﻿"candidate","bytes","duration_seconds","average_video_bitrate_bps","full_psnr_db","full_ssim","roi","roi_start_seconds","roi_end_seconds","roi_psnr_db","roi_ssim"
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\ccpd_plate_720p\fixed_low.mp4","1833105","10","1464953","46.6592","0.995335","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\ccpd_plate_720p\roi_low.mp4","1866766","10","1491882","46.5621","0.995171","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\ccpd_plate_720p\fixed_high.mp4","3627594","10","2900519","50.7933","0.997772","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\ccpd_plate_720p\dynamic.mp4","3406568","10","2723634","47.72","0.995339","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\ccpd_plate_720p\hybrid.mp4","3495390","10","2794692","48.0768","0.995677","","0","0",,
