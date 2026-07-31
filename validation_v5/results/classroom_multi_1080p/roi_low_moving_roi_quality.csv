@@ -1,0 +1,2 @@
+candidate,bytes,duration_seconds,average_bitrate_bps,width,height,frames,roi_frames,roi_pixels,full_psnr_y_db,full_global_ssim_y_proxy,roi_psnr_y_db,roi_global_ssim_y_proxy,roi_psnr_frame_p05_db,roi_psnr_frame_p50_db,roi_psnr_frame_p95_db,background_psnr_y_db,background_global_ssim_y_proxy
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_multi_1080p\roi_low.mp4",4346542,8.000000,4346542,1920,1080,240,240,9788160,46.755433,0.999833,43.063911,0.999530,41.814025,43.379718,43.940890,46.873757,0.999837

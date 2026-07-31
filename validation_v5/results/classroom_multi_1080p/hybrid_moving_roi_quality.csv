@@ -1,0 +1,2 @@
+candidate,bytes,duration_seconds,average_bitrate_bps,width,height,frames,roi_frames,roi_pixels,full_psnr_y_db,full_global_ssim_y_proxy,roi_psnr_y_db,roi_global_ssim_y_proxy,roi_psnr_frame_p05_db,roi_psnr_frame_p50_db,roi_psnr_frame_p95_db,background_psnr_y_db,background_global_ssim_y_proxy
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_multi_1080p\hybrid.mp4",8650349,8.000000,8650349,1920,1080,240,240,9788160,49.789063,0.999917,46.065619,0.999765,45.229845,46.205558,46.839847,49.908933,0.999919

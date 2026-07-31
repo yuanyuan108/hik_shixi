@@ -1,0 +1,2 @@
+candidate,bytes,duration_seconds,average_bitrate_bps,width,height,frames,roi_frames,roi_pixels,full_psnr_y_db,full_global_ssim_y_proxy,roi_psnr_y_db,roi_global_ssim_y_proxy,roi_psnr_frame_p05_db,roi_psnr_frame_p50_db,roi_psnr_frame_p95_db,background_psnr_y_db,background_global_ssim_y_proxy
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\roi_low.mp4",2401926,12.000000,1601284,1280,720,144,85,1902848,49.192246,0.999755,45.473426,0.999397,42.277074,43.947519,47.913630,49.278667,0.999759

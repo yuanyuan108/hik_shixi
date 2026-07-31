@@ -1,0 +1,6 @@
+﻿"candidate","bytes","duration_seconds","average_video_bitrate_bps","full_psnr_db","full_ssim","roi","roi_start_seconds","roi_end_seconds","roi_psnr_db","roi_ssim"
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_lowlight_1080p\fixed_low.mp4","4344470","8","4342559","44.9546","0.977421","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_lowlight_1080p\roi_low.mp4","4344083","8","4342172","45.0133","0.977445","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_lowlight_1080p\fixed_high.mp4","8597258","8","8595319","45.5273","0.979089","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_lowlight_1080p\dynamic.mp4","8597258","8","8595319","45.5273","0.979089","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\classroom_lowlight_1080p\hybrid.mp4","8599746","8","8597807","45.5274","0.978941","","0","0",,

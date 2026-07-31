@@ -1,0 +1,7 @@
+﻿"case","policy","frames","detected_frames","high_state_frames","detected_high_frames","detected_to_high_recall","held_high_without_detection_frames","no_detection_high_ratio","state_switches","switches_per_minute","bytes","average_bitrate_bps"
+"face_entry_720p","strict_1_1_1","144","85","85","85","1","0","0","2","10","3793768","2529179"
+"face_entry_720p","balanced_2_3_5","144","85","88","84","0.988235","4","0.067797","2","10","3834314","2556209"
+"face_entry_720p","stable_2_3_15","144","85","98","84","0.988235","14","0.237288","2","10","3956959","2637973"
+"ccpd_plate_720p","strict_1_1_1","250","220","220","220","1","0","0","23","138","3495390","2796312"
+"ccpd_plate_720p","balanced_2_3_5","250","220","234","215","0.977273","19","0.633333","7","42","3588283","2870626"
+"ccpd_plate_720p","stable_2_3_15","250","220","249","219","0.995455","30","1","1","6","3554288","2843430"

@@ -1,0 +1,6 @@
+﻿"candidate","bytes","duration_seconds","average_video_bitrate_bps","full_psnr_db","full_ssim","roi","roi_start_seconds","roi_end_seconds","roi_psnr_db","roi_ssim"
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\fixed_low.mp4","2404839","12","1602202","52.1171","0.995568","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\roi_low.mp4","2401926","12","1600260","52.1511","0.995576","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\fixed_high.mp4","4824907","12","3215567","54.3284","0.997097","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\dynamic.mp4","3795663","12","2529412","53.2399","0.996396","","0","0",,
+"D:\HikvisionIntern\smart_video_transcoder\results\enhanced_validation_v5\face_entry_720p\hybrid.mp4","3793768","12","2528149","53.2572","0.996393","","0","0",,

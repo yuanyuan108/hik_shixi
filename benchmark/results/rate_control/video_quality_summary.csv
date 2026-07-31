@@ -1,0 +1,4 @@
+﻿"candidate","bytes","duration_seconds","average_video_bitrate_bps","full_psnr_db","full_ssim","roi","roi_start_seconds","roi_end_seconds","roi_psnr_db","roi_ssim"
+"D:\HikvisionIntern\smart_video_transcoder\results\rate_control_smoke\fixed_1_5m.mp4","1436415","7","1639793","51.5653","0.99814","263:159:182:214","2","5","50.96","0.997137"
+"D:\HikvisionIntern\smart_video_transcoder\results\rate_control_smoke\fixed_3m.mp4","2319641","7","2649176","59.2721","0.999621","263:159:182:214","2","5","58.8556","0.999509"
+"D:\HikvisionIntern\smart_video_transcoder\results\rate_control_smoke\dynamic_1_5_3m.mp4","1723696","7","1968105","52.9866","0.998968","263:159:182:214","2","5","56.8537","0.999268"
