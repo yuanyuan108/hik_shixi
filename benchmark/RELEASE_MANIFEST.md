@@ -1,4 +1,4 @@
-# Benchmark v2.2 发布清单
+# Hybrid ROI-QP v4 发布清单
 
 发布时间：2026-07-31
 
@@ -6,8 +6,8 @@
 
 | 文件 | 字节 | SHA256 |
 |---|---:|---|
-| `smart_transcoder_benchmark_v2_2_windows_x64.7z` | 87,813,178 | `C52A93C5F081459AD79E09D407C242D8867EA2E41E629A488D2B55BDBEACD454` |
-| `smart_video_transcoder_benchmark_extension_v2_2.7z` | 11,386,641 | `078FB9984364613D71074C146B91FE021EF2348C1799AF7E4D1D825F31FE3D3E` |
+| `smart_transcoder_hybrid_roi_v4_windows_x64.7z` | 87,850,459 | `88945CBE460FD076A2A8C3F59F84EDB33C522A630A18D4991180A7C16A60B819` |
+| `smart_video_transcoder_hybrid_roi_extension_v4.7z` | 11,418,320 | `46B395DEDA1E3FA8BC466D0011E215C832CA8A90CC8385B9DAFD3D5DB4A6E5B4` |
 
 两个压缩包均已执行 `7z t`，结果为 `Everything is Ok`。
 
@@ -16,10 +16,14 @@
 - 运行位置：独立打包目录，不依赖源码或构建目录 DLL；
 - 输入：640×480、25 fps、7 秒、175 帧；
 - 输出：640×480、25 fps、7 秒、175 帧；
-- 动态状态：第 51 帧切换至 3 Mbps，第 139 帧切回 1.5 Mbps；
-- 检出帧：75；高码率帧：88；
+- 模式：严格 hybrid，有目标 3M、无目标 1.5M，并设置 `qoffset=-0.10`；
+- 检出帧/高状态帧/ROI 帧：75/75/75，状态错配 0；平均 ROI 面积占比 25.33%；
 - PTS：中位数/P95 间隔均为 40 ms，无大间隔、重复或非单调时间戳；
 - 结论：PASS。
+
+同一 smoke 样本中，hybrid 目标区 PSNR 为 58.82 dB，接近固定 3M 的 58.86 dB，
+文件比固定 3M 小约 34.0%；相比仅全局动态码率，文件小约 11.3%，目标区 PSNR
+高约 1.97 dB。
 
 ## 内容边界
 

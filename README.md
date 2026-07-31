@@ -6,13 +6,38 @@ Windows/MSVC C++17 项目，基于 FFmpeg、OpenCV DNN 和开源检测模型实�
 - CenterFace / YuNet 人脸检测，LPD-YuNet 车牌检测；
 - Haar 人脸和 HSV/Sobel/形态学车牌传统算法基线；
 - 检测框直接叠加到 Y/U/V 平面；
-- 有目标按 3 Mbps、无目标按 1.5 Mbps 动态编码；
+- 最终 `hybrid`：有目标选 3 Mbps、无目标选 1.5 Mbps，同时对目标区域降低 QP；
+- 固定码率、仅 ROI-QP、仅全局动态码率均保留为可复现 A/B；
 - H.264 编码、MP4/MKV 封装和音频流复制；
 - 逐帧检测、码率状态及性能 CSV；
 - 检测模型三分辨率对比、码率 A/B、PSNR/SSIM/ROI 和时间戳诊断；
 - MSVC 构建、自动测试、依赖下载和离线打包。
 
-## 最新下载（benchmark v2.2）
+## 最新下载（Hybrid ROI-QP v4）
+
+| 文件 | 用途 | 大小 | SHA256 |
+|---|---|---:|---|
+| `smart_transcoder_hybrid_roi_v4_windows_x64.7z` | 免编译便携包：EXE、全部运行 DLL、4 个模型、FFmpeg 工具、文档与实测结果 | 87,850,459 bytes | `88945CBE460FD076A2A8C3F59F84EDB33C522A630A18D4991180A7C16A60B819` |
+| `smart_video_transcoder_hybrid_roi_extension_v4.7z` | 可覆盖到已有工程的 v4 源码、脚本、模型、文档和原始结果 | 11,418,320 bytes | `46B395DEDA1E3FA8BC466D0011E215C832CA8A90CC8385B9DAFD3D5DB4A6E5B4` |
+
+v4 最终方案是“有目标 3M、无目标 1.5M + 目标区域 ROI-QP”。严格模式实测中，
+75 个检出帧 = 75 个 3M 状态 = 75 个 ROI 帧，状态错配为 0；目标区 PSNR 为
+58.82 dB，接近固定 3M 的 58.86 dB，但文件小约 34.0%。便携包独立复测为
+175/175 帧、7 秒、25 fps，PTS 无重复、倒退或大间隔。
+
+可直接在线查看：
+
+- [ROI-QP 设计、FFmpeg 接口与实测](benchmark/docs/roi_qp_design.md)
+- [整体架构、分辨率、帧率与 GOP 说明](benchmark/docs/architecture.md)
+- [模型、传统算法与三分辨率对比报告](benchmark/docs/benchmark_report_2026-07-31.md)
+- [公开数据集选择和合规说明](benchmark/docs/public_dataset_guide.md)
+- [一周逐步实现与优化记录](benchmark/docs/one_week_plan.md)
+- [Hybrid 五组画质汇总 CSV](benchmark/results/rate_control_hybrid_v4/video_quality_summary.csv)
+- [严格状态映射报告](benchmark/results/rate_control_hybrid_v4/hybrid_rate_control_report.md)
+- [v4 便携包时间戳验证](benchmark/results/portable_hybrid_v4/timestamp_diagnosis.md)
+- [可在线浏览的 v4 C++ 源码](source_v4)
+
+## 上一版归档（benchmark v2.2）
 
 | 文件 | 用途 | 大小 | SHA256 |
 |---|---|---:|---|
@@ -20,15 +45,6 @@ Windows/MSVC C++17 项目，基于 FFmpeg、OpenCV DNN 和开源检测模型实�
 | `smart_video_transcoder_benchmark_extension_v2_2.7z` | 在已有源码 SDK 上覆盖的源码、模型、脚本、文档和结果增量包 | 11,386,641 bytes | `078FB9984364613D71074C146B91FE021EF2348C1799AF7E4D1D825F31FE3D3E` |
 
 便携包已在脱离源码和构建目录的情况下复测：7 秒/175 帧输入输出均为 25 fps，时长与帧数一致，PTS 单调，动态码率发生 2 次切换。详见 [便携包验证报告](benchmark/results/portable_v2_2/timestamp_diagnosis.md)。
-
-可直接在线查看：
-
-- [模型、传统算法与三分辨率对比报告](benchmark/docs/benchmark_report_2026-07-31.md)
-- [公开数据集选择和合规说明](benchmark/docs/public_dataset_guide.md)
-- [一周逐步实现与优化记录](benchmark/docs/one_week_plan.md)
-- [15 组检测原始汇总 CSV](benchmark/results/detection_matrix/detection_matrix_summary.csv)
-- [固定/动态码率画质汇总 CSV](benchmark/results/rate_control/video_quality_summary.csv)
-- [动态码率窗口分析](benchmark/results/rate_control/dynamic_rate_control_report.md)
 
 ## 第一版归档
 
@@ -46,15 +62,17 @@ git lfs pull
 
 ## 快速运行
 
-解压 `smart_transcoder_benchmark_v2_2_windows_x64.7z`，把输入录像命名为 `input.mp4` 放到程序目录，
+解压 `smart_transcoder_hybrid_roi_v4_windows_x64.7z`，把输入录像命名为 `input.mp4` 放到程序目录，
 然后运行：
 
 ```text
-run_dynamic_example.cmd
+run_hybrid_example.cmd
 ```
 
-默认使用 CenterFace 640×480，检测到目标升至 3 Mbps，连续 15 帧未检出后降至
-1.5 Mbps。详细架构、模型选型、一周实施过程和实测报告均在压缩包 `docs/` 中。
+默认使用 CenterFace 640×480，严格执行有目标 3M、无目标 1.5M，并设置
+`qoffset=-0.10`、15% 扩框和 16 像素块对齐。`run_dynamic_example.cmd` 和
+`run_roi_example.cmd` 用于拆分对照。详细架构、模型选型、一周实施过程和实测报告
+均在压缩包 `docs/` 中。
 
 ## 说明
 
